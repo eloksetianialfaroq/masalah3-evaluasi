@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guru Berbicara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #evaluationQuestion {
+            display: none;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .teacher-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .teacher {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teacher img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px; /* Added margin for spacing between buttons */
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .button-container {
+            display: none; /* Initially hidden, shown after start */
+            margin-top: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1, #evaluationQuestion {
+                font-size: 2rem;
+            }
+
+            .teacher {
+                width: 200px;
+                height: 200px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Apa yang perlu dievaluasi?</h1>
+        <h1 id="evaluationQuestion"></h1> <!-- Elemen ini akan menampilkan tulisan saat tombol diklik -->
+        <div class="teacher-container" id="teacherContainer">
+            <div class="teacher" id="teacher">
+                <!-- Changed to a placeholder image URL; replace with your actual image path or URL -->
+                <img id="teacherImg" src="E:\E-Scaffolding\masalah 3\guru1.png" alt="Guru">
+            </div>
+        </div>
+        <button class="btn" id="talkBtn">Mulai</button>
+        <!-- Container for Next and Back buttons -->
+        <div class="button-container" id="buttonContainer">
+            <button class="btn" id="backBtn">Back</button>
+            <button class="btn" id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        // Array of evaluation steps (you can add more or change them)
+        const evaluationSteps = [
+            'Langkah 1: Pastikan kamu menuliskan informasi dari permasalahan dengan benar!',
+            'Langkah 2: Pastikan kamu menentukan setiap jawaban menggunakan informasi yang tepat! ',
+            'Langkah 3: Pastikan kamu menuliskan satuan ukuran dengan tepat!',
+            'Langkah 4: Pastikan setiap pertanyaan telah kamu jawab dengan alasan yang logis!',
+            'Langkah 5: pastikan kamu menerapkan rumus pythagoras dan rumus menentukan jarak melalui dua titik koordinat untuk menjawab pertanyaan!'
+        ];
+
+        let currentStep = 0; // Track current step
+
+        // Function to update the display based on current step
+        function updateDisplay() {
+            if (currentStep === 0) {
+                // Show initial state
+                document.querySelector('h1').style.display = 'block';
+                document.getElementById('evaluationQuestion').style.display = 'none';
+                document.getElementById('buttonContainer').style.display = 'none';
+                document.getElementById('talkBtn').style.display = 'block';
+            } else {
+                // Show evaluation state
+                document.querySelector('h1').style.display = 'none';
+                document.getElementById('evaluationQuestion').style.display = 'block';
+                document.getElementById('evaluationQuestion').innerHTML = evaluationSteps[currentStep - 1];
+                document.getElementById('buttonContainer').style.display = 'block';
+                document.getElementById('talkBtn').style.display = 'none';
+            }
+        }
+
+        // Start button
+        document.getElementById('talkBtn').addEventListener('click', function() {
+            currentStep = 1;
+            updateDisplay();
+        });
+
+        // Back button
+        document.getElementById('backBtn').addEventListener('click', function() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateDisplay();
+            } else {
+                currentStep = 0;
+                updateDisplay();
+            }
+        });
+
+        // Next button
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            if (currentStep < evaluationSteps.length) {
+                currentStep++;
+                updateDisplay();
+            } else {
+                // Optional: Loop back or show end message
+                alert('Evaluasi selesai!');
+                // Or reset: currentStep = 0; updateDisplay();
+            }
+        });
+
+        // Initial display
+        updateDisplay();
+    </script>
+</body>
+</html>
